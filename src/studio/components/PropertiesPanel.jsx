@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { FloorPlanElement } from '../types/floorplan';
 import {
   SlidersHorizontal,
   Plus,
@@ -16,26 +15,7 @@ import {
   Compass,
 } from 'lucide-react';
 
-interface PropertiesPanelProps {
-  selectedElement: FloorPlanElement | null;
-  onAdjustWidth: (id: string, delta: number) => void;
-  onSetWidth: (id: string, width: number) => void;
-  onAdjustHeight: (id: string, delta: number) => void;
-  onSetHeight: (id: string, height: number) => void;
-  onAdjustRotation: (id: string, delta: number) => void;
-  onSetRotation: (id: string, degrees: number) => void;
-  onRotate90: (id: string) => void;
-  onUpdatePosition: (id: string, x: number, y: number) => void;
-  onDuplicate: (id: string) => void;
-  onDelete: (id: string) => void;
-  onBringToFront: (id: string) => void;
-  onSendToBack: (id: string) => void;
-  onBringForward?: (id: string) => void;
-  onSendBackward?: (id: string) => void;
-  onDeselect: () => void;
-}
-
-export const PropertiesPanel: React.FC<PropertiesPanelProps> = ({
+export const PropertiesPanel = ({
   selectedElement,
   onAdjustWidth,
   onSetWidth,
@@ -51,11 +31,11 @@ export const PropertiesPanel: React.FC<PropertiesPanelProps> = ({
   onSendToBack,
 }) => {
   // Local input state for smooth direct typing
-  const [localWidth, setLocalWidth] = useState<string>('');
-  const [localHeight, setLocalHeight] = useState<string>('');
-  const [localX, setLocalX] = useState<string>('');
-  const [localY, setLocalY] = useState<string>('');
-  const [localRotation, setLocalRotation] = useState<string>('');
+  const [localWidth, setLocalWidth] = useState('');
+  const [localHeight, setLocalHeight] = useState('');
+  const [localX, setLocalX] = useState('');
+  const [localY, setLocalY] = useState('');
+  const [localRotation, setLocalRotation] = useState('');
 
   useEffect(() => {
     if (selectedElement) {

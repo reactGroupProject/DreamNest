@@ -1,8 +1,8 @@
 import { useState, useCallback } from 'react';
 
-export function useCanvasTransform(initialPpm: number = 40) {
-  const [zoom, setZoom] = useState<number>(1.0);
-  const [pan, setPan] = useState<{ x: number; y: number }>({ x: 20, y: 20 });
+export function useCanvasTransform(initialPpm = 40) {
+  const [zoom, setZoom] = useState(1.0);
+  const [pan, setPan] = useState({ x: 20, y: 20 });
   const pixelsPerMeter = initialPpm * zoom;
 
   const zoomIn = useCallback(() => {

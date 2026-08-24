@@ -1,12 +1,7 @@
 import React from 'react';
 import { X, Keyboard } from 'lucide-react';
 
-interface KeyboardShortcutsModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-}
-
-export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
+export const KeyboardShortcutsModal = ({
   isOpen,
   onClose,
 }) => {

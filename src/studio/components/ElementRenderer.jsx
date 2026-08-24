@@ -1,17 +1,7 @@
 import React from 'react';
-import { FloorPlanElement } from '../types/floorplan';
 import { RotateCw } from 'lucide-react';
 
-interface ElementRendererProps {
-  element: FloorPlanElement;
-  isSelected: boolean;
-  onSelect: (id: string, e: React.MouseEvent) => void;
-  onStartDrag: (id: string, e: React.MouseEvent) => void;
-  onStartResize: (id: string, e: React.MouseEvent, handle: string) => void;
-  onRotateClick?: (id: string) => void;
-}
-
-export const ElementRenderer: React.FC<ElementRendererProps> = ({
+export const ElementRenderer = ({
   element,
   isSelected,
   onSelect,
@@ -24,18 +14,18 @@ export const ElementRenderer: React.FC<ElementRendererProps> = ({
   const pixelX = element.x;
   const pixelY = element.y;
 
-  const handleClick = (e: React.MouseEvent) => {
+  const handleClick = (e) => {
     e.stopPropagation();
     onSelect(element.id, e);
   };
 
-  const handleMouseDown = (e: React.MouseEvent) => {
-    if (e.button !== 0) return; // only left click
+  const handleMouseDown = (e) => {
+    if (e.button !== 0) return;
     e.stopPropagation();
     onStartDrag(element.id, e);
   };
 
-  const handleResizeMouseDown = (e: React.MouseEvent, handle: string) => {
+  const handleResizeMouseDown = (e, handle) => {
     if (e.button !== 0) return;
     e.stopPropagation();
     onStartResize(element.id, e, handle);

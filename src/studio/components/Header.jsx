@@ -9,16 +9,8 @@ import {
   Layers,
   ArrowLeft,
 } from 'lucide-react';
-import { FloorPlanElement } from '../types/floorplan';
 
-interface HeaderProps {
-  elements: FloorPlanElement[];
-  onClearPlan: () => void;
-  onResetStarterPlan: () => void;
-  onOpenShortcuts: () => void;
-}
-
-export const Header: React.FC<HeaderProps> = ({
+export const Header = ({
   elements,
   onClearPlan,
   onResetStarterPlan,

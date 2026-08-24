@@ -1,6 +1,4 @@
-import { FloorPlanElement } from '../types/floorplan';
-
-export const INITIAL_ELEMENTS: FloorPlanElement[] = [
+export const INITIAL_ELEMENTS = [
   // Living Room Area
   {
     id: 'sofa-1',

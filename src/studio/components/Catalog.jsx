@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { CATALOG_ITEMS, CATEGORIES } from '../data/catalogItems';
-import { CatalogItem } from '../types/floorplan';
 import {
   Square,
   DoorOpen,
@@ -20,16 +19,11 @@ import {
   Box,
 } from 'lucide-react';
 
-interface CatalogProps {
-  onAddItem: (item: CatalogItem, x: number, y: number) => void;
-  onDragStart: (e: React.DragEvent, item: CatalogItem) => void;
-}
+export const Catalog = ({ onAddItem, onDragStart }) => {
+  const [activeCategory, setActiveCategory] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
-export const Catalog: React.FC<CatalogProps> = ({ onAddItem, onDragStart }) => {
-  const [activeCategory, setActiveCategory] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState<string>('');
-
-  const getIcon = (iconName: string, className: string = 'w-5 h-5') => {
+  const getIcon = (iconName, className = 'w-5 h-5') => {
     switch (iconName) {
       case 'Square':
         return <Square className={className} />;

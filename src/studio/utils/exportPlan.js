@@ -1,11 +1,9 @@
-import { FloorPlanElement } from '../types/floorplan';
-
 /**
  * Download floor plan layout as a formatted JSON file
  */
 export function exportPlanToJson(
-  elements: FloorPlanElement[],
-  filename: string = 'dreamnest-floorplan.json'
+  elements,
+  filename = 'dreamnest-floorplan.json'
 ) {
   const data = JSON.stringify(
     {
@@ -15,13 +13,13 @@ export function exportPlanToJson(
       grid: {
         widthPx: 1000,
         heightPx: 650,
-        unit: 'pixels'
+        unit: 'pixels',
       },
       stats: {
         totalElements: elements.length,
-        types: Array.from(new Set(elements.map((e) => e.type)))
+        types: Array.from(new Set(elements.map((e) => e.type))),
       },
-      elements
+      elements,
     },
     null,
     2
@@ -35,10 +33,10 @@ export function exportPlanToJson(
  * Generate and download high-resolution PNG blueprint image of the canvas
  */
 export function exportPlanToPNG(
-  elements: FloorPlanElement[],
-  canvasWidth: number = 1000,
-  canvasHeight: number = 650,
-  filename: string = 'dreamnest-floorplan.png'
+  elements,
+  canvasWidth = 1000,
+  canvasHeight = 650,
+  filename = 'dreamnest-floorplan.png'
 ) {
   const padding = 40;
   const totalWidth = canvasWidth + padding * 2;
@@ -161,10 +159,10 @@ export function exportPlanToPNG(
  * Generate and download SVG Vector Blueprint
  */
 export function exportPlanToSVG(
-  elements: FloorPlanElement[],
-  canvasWidth: number = 1000,
-  canvasHeight: number = 650,
-  filename: string = 'dreamnest-floorplan.svg'
+  elements,
+  canvasWidth = 1000,
+  canvasHeight = 650,
+  filename = 'dreamnest-floorplan.svg'
 ) {
   let svgContent = `<?xml version="1.0" standalone="no"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${canvasWidth}" height="${canvasHeight}" viewBox="0 0 ${canvasWidth} ${canvasHeight}">
@@ -204,7 +202,7 @@ export function exportPlanToSVG(
 /**
  * Utility helper to trigger browser download
  */
-function triggerDownload(blob: Blob, filename: string) {
+function triggerDownload(blob, filename) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

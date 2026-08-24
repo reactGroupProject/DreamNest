@@ -9,30 +9,9 @@ import {
   ZoomOut,
   Maximize,
   Magnet,
-  Grid,
 } from 'lucide-react';
 
-interface ToolbarProps {
-  zoom: number;
-  onZoomChange: (zoom: number) => void;
-  onZoomIn: () => void;
-  onZoomOut: () => void;
-  onResetView: () => void;
-  onRotate: () => void;
-  onDuplicate: () => void;
-  onDelete: () => void;
-  hasSelection: boolean;
-  canUndo: boolean;
-  canRedo: boolean;
-  onUndo: () => void;
-  onRedo: () => void;
-  snapToGrid: boolean;
-  onToggleSnap: () => void;
-  canvasWidth: number;
-  canvasHeight: number;
-}
-
-export const Toolbar: React.FC<ToolbarProps> = ({
+export const Toolbar = ({
   zoom,
   onZoomIn,
   onZoomOut,

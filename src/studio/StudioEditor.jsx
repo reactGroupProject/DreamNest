@@ -7,12 +7,11 @@ import { Catalog } from './components/Catalog';
 import { Canvas2D } from './components/Canvas2D';
 import { PropertiesPanel } from './components/PropertiesPanel';
 import { KeyboardShortcutsModal } from './components/KeyboardShortcutsModal';
-import { CatalogItem } from './types/floorplan';
 import { snapToGridValue } from './utils/geometry';
 
 export function StudioEditor() {
-  const [snapToGrid, setSnapToGrid] = useState<boolean>(true);
-  const [isShortcutsOpen, setIsShortcutsOpen] = useState<boolean>(false);
+  const [snapToGrid, setSnapToGrid] = useState(true);
+  const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
 
   const canvasWidth = 1000;
   const canvasHeight = 650;
@@ -56,24 +55,24 @@ export function StudioEditor() {
   } = useCanvasTransform(1.0);
 
   // Drag start from Catalog
-  const handleCatalogDragStart = (e: React.DragEvent, item: CatalogItem) => {
+  const handleCatalogDragStart = (e, item) => {
     e.dataTransfer.setData('application/json', JSON.stringify(item));
     e.dataTransfer.effectAllowed = 'copy';
   };
 
   // Add item when clicked in catalog
-  const handleAddItemFromCatalog = (item: CatalogItem, x: number = 300, y: number = 200) => {
+  const handleAddItemFromCatalog = (item, x = 300, y = 200) => {
     addElement(item, x, y, snapToGrid, canvasWidth, canvasHeight);
   };
 
   // Drag and drop onto canvas
-  const handleDropOnCanvas = (catalogItem: CatalogItem, x: number, y: number) => {
+  const handleDropOnCanvas = (catalogItem, x, y) => {
     addElement(catalogItem, x, y, snapToGrid, canvasWidth, canvasHeight);
   };
 
   // Update position while dragging on canvas
   const handleUpdateElementPosition = useCallback(
-    (id: string, x: number, y: number) => {
+    (id, x, y) => {
       updateElement(id, { x, y });
     },
     [updateElement]
@@ -81,7 +80,7 @@ export function StudioEditor() {
 
   // Commit final position when mouse released
   const handleCommitElementPosition = useCallback(
-    (id: string, x: number, y: number) => {
+    (id, x, y) => {
       commitUpdateElement(id, { x, y });
     },
     [commitUpdateElement]
@@ -89,7 +88,7 @@ export function StudioEditor() {
 
   // Update dimensions while resizing
   const handleUpdateElementDimensions = useCallback(
-    (id: string, width: number, height: number) => {
+    (id, width, height) => {
       updateElement(id, { width, height });
     },
     [updateElement]
@@ -97,7 +96,7 @@ export function StudioEditor() {
 
   // Commit final dimensions when resize ends
   const handleCommitElementDimensions = useCallback(
-    (id: string, width: number, height: number) => {
+    (id, width, height) => {
       commitUpdateElement(id, { width, height });
     },
     [commitUpdateElement]
@@ -105,7 +104,7 @@ export function StudioEditor() {
 
   // Keyboard shortcuts listener
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
+    const handleKeyDown = (e) => {
       if (
         document.activeElement?.tagName === 'INPUT' ||
         document.activeElement?.tagName === 'TEXTAREA'

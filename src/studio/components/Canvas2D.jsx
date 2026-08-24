@@ -1,25 +1,8 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { FloorPlanElement, CatalogItem } from '../types/floorplan';
 import { ElementRenderer } from './ElementRenderer';
 import { snapToGridValue, constrainElementPosition } from '../utils/geometry';
 
-interface Canvas2DProps {
-  elements: FloorPlanElement[];
-  selectedId: string | null;
-  onSelect: (id: string | null) => void;
-  onDropFromCatalog: (catalogItem: CatalogItem, x: number, y: number) => void;
-  onUpdateElementPosition: (id: string, x: number, y: number) => void;
-  onCommitElementPosition: (id: string, x: number, y: number) => void;
-  onUpdateElementDimensions: (id: string, width: number, height: number) => void;
-  onCommitElementDimensions: (id: string, width: number, height: number) => void;
-  onRotateClick: (id: string) => void;
-  zoom: number;
-  canvasWidth: number;
-  canvasHeight: number;
-  snapToGrid: boolean;
-}
-
-export const Canvas2D: React.FC<Canvas2DProps> = ({
+export const Canvas2D = ({
   elements,
   selectedId,
   onSelect,
@@ -34,18 +17,12 @@ export const Canvas2D: React.FC<Canvas2DProps> = ({
   canvasHeight,
   snapToGrid,
 }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef(null);
+  const canvasRef = useRef(null);
 
   // Dragging state for moving elements
-  const [draggingId, setDraggingId] = useState<string | null>(null);
-  const dragStartRef = useRef<{
-    startX: number;
-    startY: number;
-    initialElemX: number;
-    initialElemY: number;
-    hasMoved: boolean;
-  }>({
+  const [draggingId, setDraggingId] = useState(null);
+  const dragStartRef = useRef({
     startX: 0,
     startY: 0,
     initialElemX: 0,
@@ -54,14 +31,8 @@ export const Canvas2D: React.FC<Canvas2DProps> = ({
   });
 
   // Resizing state for interactive mouse resize
-  const [resizingId, setResizingId] = useState<string | null>(null);
-  const resizeStartRef = useRef<{
-    startX: number;
-    startY: number;
-    initialWidth: number;
-    initialHeight: number;
-    hasResized: boolean;
-  }>({
+  const [resizingId, setResizingId] = useState(null);
+  const resizeStartRef = useRef({
     startX: 0,
     startY: 0,
     initialWidth: 0,
@@ -70,18 +41,18 @@ export const Canvas2D: React.FC<Canvas2DProps> = ({
   });
 
   // Handle Drag & Drop from Catalog
-  const handleDragOver = (e: React.DragEvent) => {
+  const handleDragOver = (e) => {
     e.preventDefault();
     e.dataTransfer.dropEffect = 'copy';
   };
 
-  const handleDrop = (e: React.DragEvent) => {
+  const handleDrop = (e) => {
     e.preventDefault();
     const itemDataStr = e.dataTransfer.getData('application/json');
     if (!itemDataStr) return;
 
     try {
-      const catalogItem: CatalogItem = JSON.parse(itemDataStr);
+      const catalogItem = JSON.parse(itemDataStr);
       if (!canvasRef.current) return;
 
       const rect = canvasRef.current.getBoundingClientRect();
@@ -100,7 +71,7 @@ export const Canvas2D: React.FC<Canvas2DProps> = ({
   };
 
   // Start Dragging Element on Canvas
-  const handleStartDrag = (id: string, e: React.MouseEvent) => {
+  const handleStartDrag = (id, e) => {
     const elem = elements.find((el) => el.id === id);
     if (!elem) return;
 
@@ -116,7 +87,7 @@ export const Canvas2D: React.FC<Canvas2DProps> = ({
   };
 
   // Start Resizing Handle
-  const handleStartResize = (id: string, e: React.MouseEvent, _handle: string) => {
+  const handleStartResize = (id, e, _handle) => {
     const elem = elements.find((el) => el.id === id);
     if (!elem) return;
 
@@ -133,7 +104,7 @@ export const Canvas2D: React.FC<Canvas2DProps> = ({
 
   // Global Mouse Move / Up for Drag and Resize operations
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
+    const handleMouseMove = (e) => {
       // 1. Moving Element
       if (draggingId) {
         const elem = elements.find((el) => el.id === draggingId);
@@ -230,8 +201,8 @@ export const Canvas2D: React.FC<Canvas2DProps> = ({
   ]);
 
   // Click on empty canvas deselects
-  const handleCanvasClick = (e: React.MouseEvent) => {
-    if (e.target === canvasRef.current || (e.target as HTMLElement).classList.contains('grid-bg-layer')) {
+  const handleCanvasClick = (e) => {
+    if (e.target === canvasRef.current || e.target.classList?.contains('grid-bg-layer')) {
       onSelect(null);
     }
   };

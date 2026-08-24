@@ -1,6 +1,4 @@
-import { CatalogItem } from '../types/floorplan';
-
-export const CATALOG_ITEMS: CatalogItem[] = [
+export const CATALOG_ITEMS = [
   // --- Living Room ---
   {
     type: 'sofa',
@@ -190,4 +188,4 @@ export const CATEGORIES = [
   { id: 'bedroom', label: 'Bedroom' },
   { id: 'kitchen', label: 'Kitchen & Bath' },
   { id: 'structure', label: 'Structure' }
-] as const;
+];

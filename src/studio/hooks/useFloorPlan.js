@@ -1,17 +1,16 @@
 import { useState, useCallback, useMemo } from 'react';
-import { FloorPlanElement, CatalogItem } from '../types/floorplan';
 import { INITIAL_ELEMENTS } from '../data/initialPlan';
 import { generateId, snapToGridValue, constrainElementPosition } from '../utils/geometry';
 
 export function useFloorPlan() {
-  const [elements, setElements] = useState<FloorPlanElement[]>(INITIAL_ELEMENTS);
-  const [selectedId, setSelectedId] = useState<string | null>('sofa-1');
+  const [elements, setElements] = useState(INITIAL_ELEMENTS);
+  const [selectedId, setSelectedId] = useState('sofa-1');
 
   // History stack for Undo / Redo
-  const [history, setHistory] = useState<FloorPlanElement[][]>([INITIAL_ELEMENTS]);
-  const [historyIndex, setHistoryIndex] = useState<number>(0);
+  const [history, setHistory] = useState([INITIAL_ELEMENTS]);
+  const [historyIndex, setHistoryIndex] = useState(0);
 
-  const pushHistory = useCallback((newElements: FloorPlanElement[]) => {
+  const pushHistory = useCallback((newElements) => {
     setHistory(prev => {
       const trimmed = prev.slice(0, historyIndex + 1);
       return [...trimmed, newElements];
@@ -38,25 +37,25 @@ export function useFloorPlan() {
   const canUndo = historyIndex > 0;
   const canRedo = historyIndex < history.length - 1;
 
-  // Selected element derived directly from state (single source of truth)
+  // Selected element derived directly from state
   const selectedElement = useMemo(() => {
     return elements.find(el => el.id === selectedId) || null;
   }, [elements, selectedId]);
 
   // Select an element or deselect
-  const selectElement = useCallback((id: string | null) => {
+  const selectElement = useCallback((id) => {
     setSelectedId(id);
   }, []);
 
   // Add new element from catalog
   const addElement = useCallback((
-    catalogItem: CatalogItem,
-    dropX: number,
-    dropY: number,
-    snap: boolean = true,
-    canvasWidth: number = 1000,
-    canvasHeight: number = 650
-  ): FloorPlanElement => {
+    catalogItem,
+    dropX,
+    dropY,
+    snap = true,
+    canvasWidth = 1000,
+    canvasHeight = 650
+  ) => {
     let finalX = dropX - catalogItem.defaultWidth / 2;
     let finalY = dropY - catalogItem.defaultHeight / 2;
 
@@ -76,7 +75,7 @@ export function useFloorPlan() {
 
     const maxZ = elements.reduce((max, el) => Math.max(max, el.zIndex || 0), 0);
 
-    const newElement: FloorPlanElement = {
+    const newElement = {
       id: generateId(catalogItem.type),
       type: catalogItem.type,
       name: catalogItem.name,
@@ -104,8 +103,8 @@ export function useFloorPlan() {
     return newElement;
   }, [elements, pushHistory]);
 
-  // Update element properties immediately without creating a history step (for live drag/slider)
-  const updateElement = useCallback((id: string, updates: Partial<FloorPlanElement>) => {
+  // Update element properties immediately without creating history step
+  const updateElement = useCallback((id, updates) => {
     setElements(prev =>
       prev.map(el => {
         if (el.id === id) {
@@ -116,8 +115,8 @@ export function useFloorPlan() {
     );
   }, []);
 
-  // Commit changes to history (called on mouseup or input blur)
-  const commitUpdateElement = useCallback((id: string, updates: Partial<FloorPlanElement>) => {
+  // Commit changes to history
+  const commitUpdateElement = useCallback((id, updates) => {
     setElements(prev => {
       const next = prev.map(el => {
         if (el.id === id) {
@@ -130,8 +129,8 @@ export function useFloorPlan() {
     });
   }, [pushHistory]);
 
-  // Direct Width Adjuster (+/- delta in px, default 10px)
-  const adjustWidth = useCallback((id: string, delta: number = 10) => {
+  // Direct Width Adjuster (+/- delta in px)
+  const adjustWidth = useCallback((id, delta = 10) => {
     setElements(prev => {
       const next = prev.map(el => {
         if (el.id === id) {
@@ -146,13 +145,13 @@ export function useFloorPlan() {
   }, [pushHistory]);
 
   // Direct Set Width
-  const setWidth = useCallback((id: string, newWidth: number) => {
+  const setWidth = useCallback((id, newWidth) => {
     const val = Math.max(40, Math.min(800, Math.round(newWidth)));
     commitUpdateElement(id, { width: val });
   }, [commitUpdateElement]);
 
-  // Direct Height Adjuster (+/- delta in px, default 10px)
-  const adjustHeight = useCallback((id: string, delta: number = 10) => {
+  // Direct Height Adjuster (+/- delta in px)
+  const adjustHeight = useCallback((id, delta = 10) => {
     setElements(prev => {
       const next = prev.map(el => {
         if (el.id === id) {
@@ -167,13 +166,13 @@ export function useFloorPlan() {
   }, [pushHistory]);
 
   // Direct Set Height
-  const setHeight = useCallback((id: string, newHeight: number) => {
+  const setHeight = useCallback((id, newHeight) => {
     const val = Math.max(40, Math.min(800, Math.round(newHeight)));
     commitUpdateElement(id, { height: val });
   }, [commitUpdateElement]);
 
   // Direct Rotation Adjuster
-  const adjustRotation = useCallback((id: string, deltaDegrees: number) => {
+  const adjustRotation = useCallback((id, deltaDegrees) => {
     setElements(prev => {
       const next = prev.map(el => {
         if (el.id === id) {
@@ -188,20 +187,20 @@ export function useFloorPlan() {
   }, [pushHistory]);
 
   // Set absolute rotation
-  const setRotation = useCallback((id: string, degrees: number) => {
+  const setRotation = useCallback((id, degrees) => {
     const norm = (degrees % 360 + 360) % 360;
     commitUpdateElement(id, { rotation: norm });
   }, [commitUpdateElement]);
 
   // Rotate 90 degrees clockwise
-  const rotateElement90 = useCallback((id?: string) => {
+  const rotateElement90 = useCallback((id) => {
     const targetId = id || selectedId;
     if (!targetId) return;
     adjustRotation(targetId, 90);
   }, [selectedId, adjustRotation]);
 
   // Duplicate Element
-  const duplicateElement = useCallback((id?: string): FloorPlanElement | null => {
+  const duplicateElement = useCallback((id) => {
     const targetId = id || selectedId;
     if (!targetId) return null;
 
@@ -210,7 +209,7 @@ export function useFloorPlan() {
 
     const maxZ = elements.reduce((max, el) => Math.max(max, el.zIndex || 0), 0);
 
-    const duplicated: FloorPlanElement = {
+    const duplicated = {
       ...source,
       id: generateId(source.type),
       name: `${source.name} (Copy)`,
@@ -230,7 +229,7 @@ export function useFloorPlan() {
   }, [elements, selectedId, pushHistory]);
 
   // Delete Element
-  const deleteElement = useCallback((id?: string) => {
+  const deleteElement = useCallback((id) => {
     const targetId = id || selectedId;
     if (!targetId) return;
 
@@ -246,7 +245,7 @@ export function useFloorPlan() {
   }, [selectedId, pushHistory]);
 
   // Bring to Front
-  const bringToFront = useCallback((id?: string) => {
+  const bringToFront = useCallback((id) => {
     const targetId = id || selectedId;
     if (!targetId) return;
 
@@ -255,7 +254,7 @@ export function useFloorPlan() {
   }, [elements, selectedId, commitUpdateElement]);
 
   // Send to Back
-  const sendToBack = useCallback((id?: string) => {
+  const sendToBack = useCallback((id) => {
     const targetId = id || selectedId;
     if (!targetId) return;
 
@@ -264,7 +263,7 @@ export function useFloorPlan() {
   }, [elements, selectedId, commitUpdateElement]);
 
   // Bring Forward (1 step)
-  const bringForward = useCallback((id?: string) => {
+  const bringForward = useCallback((id) => {
     const targetId = id || selectedId;
     if (!targetId) return;
     const target = elements.find(el => el.id === targetId);
@@ -274,7 +273,7 @@ export function useFloorPlan() {
   }, [elements, selectedId, commitUpdateElement]);
 
   // Send Backward (1 step)
-  const sendBackward = useCallback((id?: string) => {
+  const sendBackward = useCallback((id) => {
     const targetId = id || selectedId;
     if (!targetId) return;
     const target = elements.find(el => el.id === targetId);
@@ -302,7 +301,7 @@ export function useFloorPlan() {
   }, [pushHistory]);
 
   // Load custom plan
-  const loadPlan = useCallback((loadedElements: FloorPlanElement[]) => {
+  const loadPlan = useCallback((loadedElements) => {
     setElements(loadedElements);
     setSelectedId(loadedElements[0]?.id || null);
     pushHistory(loadedElements);
