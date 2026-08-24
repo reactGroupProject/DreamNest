@@ -1,8 +1,9 @@
 // React Router
 import {
-  BrowserRouter,
+  HashRouter,
   Routes,
-  Route
+  Route,
+  Navigate
 } from "react-router-dom";
 
 // Homepage components
@@ -48,7 +49,7 @@ function Home() {
 function App() {
 
   return (
-    <BrowserRouter>
+    <HashRouter>
 
       <Routes>
 
@@ -75,15 +76,22 @@ function App() {
           path="/contact"
           element={<Contact />}
         />
+        
         {/* Login page */}
         <Route
            path="/login"
            element={<Login />}
         />
 
+        {/* Fallback route for any unknown paths */}
+        <Route
+          path="*"
+          element={<Home />}
+        />
+
       </Routes>
 
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
