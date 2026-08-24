@@ -1,10 +1,14 @@
+import Navbar from "../components/Navbar";
+
 // ========================================
 // DREAMNEST ABOUT PAGE
 // ========================================
 
 function About() {
   return (
-    <div className="about-page">
+    <>
+      <Navbar />
+      <div className="about-page">
 
       {/* ========================================
           ABOUT HERO
@@ -126,6 +130,7 @@ function About() {
       </section>
 
     </div>
+    </>
   );
 }
 

@@ -20,7 +20,7 @@ function Hero() {
 
         {/* Small label above the heading */}
         <div className="eyebrow">
-          <span>●</span> 2D + 3D HOME DESIGN
+          <span>●</span> 2D HOME & FLOOR PLAN DESIGN
         </div>
 
         {/* Main heading */}
@@ -32,8 +32,8 @@ function Hero() {
         {/* Description */}
         <p>
           Pull walls, doors and furniture straight onto a live floor plan.
-          Snap to the grid, rotate anything, and flip to 3D to walk through
-          the space you just sketched — all in your browser, no installs.
+          Snap to the grid, rotate anything, and fine-tune dimensions with
+          live properties — all in your browser, no installs.
         </p>
 
         {/* ================================
@@ -86,10 +86,10 @@ function Hero() {
             <small>Furniture & fixtures</small>
           </div>
 
-          {/* 2D and 3D feature */}
+          {/* 2D Precision feature */}
           <div>
-            <strong>2D ↔ 3D</strong>
-            <small>Instant switch</small>
+            <strong>Live Grid</strong>
+            <small>Snap precision</small>
           </div>
 
           {/* Installation information */}
@@ -115,7 +115,7 @@ function Hero() {
           </span>
 
           <span className="three-tag">
-            3D preview
+            Live Layout
           </span>
 
         </div>

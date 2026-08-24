@@ -12,8 +12,8 @@ function Steps() {
     },
     {
       number: "3",
-      title: "Flip to 3D",
-      text: "Toggle the 3D view to see your plan extruded into a space you can read at a glance — height, depth and all."
+      title: "Customize & Arrange",
+      text: "Fine-tune dimensions, tweak layers, and rearrange elements to build your perfect custom room layout."
     }
   ];
 
@@ -22,7 +22,7 @@ function Steps() {
 
       <div className="section-heading">
         <h2>
-          From empty grid to walk-through in
+          From empty grid to finished plan in
           <br />
           three steps
         </h2>

@@ -8,8 +8,8 @@ function Features() {
     },
     {
       icon: "◇",
-      title: "2D ↔ 3D in one click",
-      text: "Sketch in top-down 2D, then flip to an isometric 3D view to feel the height, depth and flow of the room."
+      title: "Smart interactive canvas",
+      text: "Sketch in top-down 2D with real-time zooming, panning, and visual layout alignment across the room."
     },
     {
       icon: "▦",
@@ -28,8 +28,8 @@ function Features() {
     },
     {
       icon: "▱",
-      title: "Material-aware 3D",
-      text: "Each piece carries its own tone — warm wood, soft fabric, cool stone — so the 3D view reads like a real room."
+      title: "Live properties inspector",
+      text: "Inspect and tweak dimensions, position, rotation, and layering with pixel-level precision."
     }
   ];
 
