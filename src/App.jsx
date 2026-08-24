@@ -2,8 +2,7 @@
 import {
   HashRouter,
   Routes,
-  Route,
-  Navigate
+  Route
 } from "react-router-dom";
 
 // Homepage components
@@ -53,37 +52,64 @@ function App() {
 
       <Routes>
 
-        {/* Homepage */}
+        {/* Standard Routes */}
         <Route
           path="/"
           element={<Home />}
         />
 
-        {/* Studio */}
         <Route
           path="/studio"
           element={<Studio />}
         />
 
-        {/* About */}
         <Route
           path="/about"
           element={<About />}
         />
 
-        {/* Contact */}
         <Route
           path="/contact"
           element={<Contact />}
         />
         
-        {/* Login page */}
         <Route
            path="/login"
            element={<Login />}
         />
 
-        {/* Fallback route for any unknown paths */}
+        {/* Explicit GitHub Pages Subfolder Route Matches */}
+        <Route
+          path="/DreamNest"
+          element={<Home />}
+        />
+
+        <Route
+          path="/DreamNest/"
+          element={<Home />}
+        />
+
+        <Route
+          path="/DreamNest/studio"
+          element={<Studio />}
+        />
+
+        <Route
+          path="/DreamNest/about"
+          element={<About />}
+        />
+
+        <Route
+          path="/DreamNest/contact"
+          element={<Contact />}
+        />
+
+        <Route
+          path="/DreamNest/login"
+          element={<Login />}
+        />
+
+        {/* Universal Catch-all Route */}
         <Route
           path="*"
           element={<Home />}
